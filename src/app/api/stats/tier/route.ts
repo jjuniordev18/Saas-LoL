@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
-import { PrismaClient } from "@prisma/client";
+import { db } from "@/lib/db";
 import { TIER_STATS_LIST, PATCH_VERSION } from "@/lib/lol/data";
 
-const db = new PrismaClient();
 
 export async function GET() {
   try {

@@ -1,8 +1,0 @@
-{
-  "crons": [
-    {
-      "path": "/api/cron/update-patch",
-      "schedule": "0 6 * * *"
-    }
-  ]
-}

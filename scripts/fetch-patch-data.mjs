@@ -224,22 +224,33 @@ async function main() {
     return;
   }
 
-  // Marca patch anterior como inativo
-  await prisma.patch.updateMany({ where: { isActive: true }, data: { isActive: false } });
-
-  // Cria novo patch ativo
-  const patch = await prisma.patch.create({
-    data: { version: latest, isActive: true },
-  });
-  console.log("Novo patch criado:", patch.version);
-
-  // ------------------------------------------------------------
-  // Ingestão de estatísticas de win rate (LoLalytics)
-  // Se a fonte não estiver disponível, não insere TierStats fictícios.
-  // ------------------------------------------------------------
+  // Busca as estatísticas ANTES de tocar no banco. Sem dados válidos,
+  // nada é criado nem desativado: a tier list segue no patch anterior
+  // (ou no fallback estático) em vez de ganhar um patch ativo vazio.
+  let stats;
   try {
-    const stats = await fetchTierStatsFromAnalytics(latest);
-    await prisma.tierStat.createMany({
+    stats = await fetchTierStatsFromAnalytics(latest);
+  } catch (err) {
+    console.warn("Sem estatísticas válidas para o patch " + latest + ":", err.message);
+    console.warn(
+      "Banco não alterado. Configure uma fonte de dados real antes de " +
+      "habilitar a ingestão automática de TierStats."
+    );
+    return;
+  }
+  if (!stats || stats.length === 0) {
+    console.warn("Fonte retornou zero estatísticas. Banco não alterado.");
+    return;
+  }
+
+  // Só com dados em mãos: troca o patch ativo e insere as estatísticas
+  // numa transação, para nunca existir patch ativo sem TierStats.
+  await prisma.$transaction(async (tx) => {
+    await tx.patch.updateMany({ where: { isActive: true }, data: { isActive: false } });
+    const patch = await tx.patch.create({
+      data: { version: latest, isActive: true },
+    });
+    await tx.tierStat.createMany({
       data: stats.map(function (s) {
         return {
           patchId: patch.id,
@@ -255,14 +266,8 @@ async function main() {
         };
       }),
     });
-    console.log(stats.length + " TierStats inseridos para o patch " + latest + ".");
-  } catch (err) {
-    console.warn("Não foi possível importar TierStats automaticamente:", err.message);
-    console.warn(
-      "O patch foi criado sem estatísticas. A tier list continuará usando os dados estáticos " +
-      "de src/lib/lol/data.ts até que TierStats sejam inseridos manualmente ou via fonte configurada."
-    );
-  }
+    console.log("Novo patch ativo:", patch.version, "com", stats.length, "TierStats.");
+  });
 
   console.log("Concluído.");
 }

@@ -12,7 +12,7 @@ Site de guias de campeões para a rota superior no League of Legends. Oferece bu
 
 ## 🚀 Demo
 
-**[topodorift.app](https://topodorift.app)**
+_Ainda sem domínio público no ar._
 
 ---
 
@@ -52,7 +52,7 @@ Site de guias de campeões para a rota superior no League of Legends. Oferece bu
 ### Requisitos
 
 - Node.js 18+ ou Bun
-- npm, pnpm ou bun
+- Bun (o lockfile do projeto é o bun.lock)
 
 ### Passos
 
@@ -67,10 +67,10 @@ npm install
 bun install
 
 # 3. Configure o banco de dados
-npx prisma db push
+bun x prisma db push
 
 # 4. Executar em desenvolvimento
-npm run dev
+bun run dev
 # ou
 bun dev
 
@@ -83,30 +83,30 @@ bun dev
 
 ```bash
 # Desenvolvimento
-npm run dev
+bun run dev
 
 # Build para produção
-npm run build
+bun run build
 
 # Iniciar servidor de produção
-npm run start
+bun run start
 
 # Linting
-npm run lint
+bun run lint
 
 # Testes unitários (Vitest)
-npm run test
-npm run test:coverage
+bun run test
+bun run test:coverage
 
 # Testes E2E (Playwright)
-npm run test:e2e
-npm run test:e2e:ui
+bun run test:e2e
+bun run test:e2e:ui
 
 # Banco de dados (Prisma)
-npm run db:push
-npm run db:generate
-npm run db:migrate
-npm run db:reset
+bun run db:push
+bun run db:generate
+bun run db:migrate
+bun run db:reset
 ```
 
 ---
@@ -115,16 +115,16 @@ npm run db:reset
 
 ### Testes Unitários
 ```bash
-npm run test
+bun run test
 ```
 
 ### Testes E2E
 ```bash
 # Iniciar aplicação em outra aba
-npm run dev
+bun run dev
 
 # Rodar testes
-npm run test:e2e
+bun run test:e2e
 ```
 
 ---
@@ -159,7 +159,7 @@ src/
 
 ### `next.config.ts`
 - Output: `standalone` (para Docker/produto)
-- **Atenção:** `ignoreBuildErrors: true` pode esconder erros de TypeScript
+- Erros de TypeScript quebram o build (sem ignoreBuildErrors)
 
 ### `tsconfig.json`
 - Strict mode habilitado
