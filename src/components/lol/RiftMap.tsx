@@ -11,7 +11,8 @@ import {
   EyeOff, Route, PawPrint, Bird, Shell, Leaf, Snowflake, FlameKindling, Pickaxe, Trees,
 } from "lucide-react";
 import { InfoTooltip } from "./pieces";
-import { RIFT_MAP_URL } from "@/lib/lol/ddragon";
+import { riftMapUrl } from "@/lib/lol/ddragon";
+import { usePatch } from "./PatchProvider";
 import { cn } from "@/lib/utils";
 
 type Group = "objective" | "camp" | "ward";
@@ -269,6 +270,7 @@ function MapMarker({
 }
 
 export function RiftMap() {
+  const { ddragonVersion } = usePatch();
   const [failed, setFailed] = React.useState(false);
   const [active, setActive] = React.useState<string | null>(null);
   const [showLanes, setShowLanes] = React.useState(true);
@@ -320,7 +322,7 @@ export function RiftMap() {
           ) : (
             <>
               <img
-                src={RIFT_MAP_URL}
+                src={riftMapUrl(ddragonVersion)}
                 alt="Minimapa oficial do Summoner's Rift"
                 width={1024}
                 height={1024}

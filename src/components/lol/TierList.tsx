@@ -39,6 +39,7 @@ import { cn } from "@/lib/utils";
 import { ChampionAvatar } from "./ChampionCard";
 import { TierBadge } from "./pieces";
 import { TierCompare } from "./TierCompare";
+import { displayPatchFromSnapshot } from "@/lib/lol/patch";
 
 // barras de taxa: escala visual de 49% a 53%
 const wrBar = (wr: number) => Math.min(100, Math.max(4, ((wr - 49) / 4) * 100));
@@ -145,7 +146,7 @@ export function TierList({
               className="gap-1.5 data-[state=active]:text-gold-bright"
             >
               <GitCompareArrows className="h-4 w-4" aria-hidden="true" />
-              Comparar {PREV_PATCH_VERSION} ↔ {patch}
+              Comparar {displayPatchFromSnapshot(PREV_PATCH_VERSION)} ↔ {displayPatchFromSnapshot(patch)}
             </TabsTrigger>
           </TabsList>
           <span className="text-xs text-muted-foreground">

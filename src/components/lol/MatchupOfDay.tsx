@@ -22,6 +22,7 @@ import { CHAMPIONS, getChampionById } from "@/lib/lol";
 import { cn } from "@/lib/utils";
 import { ChampionAvatar } from "./ChampionCard";
 import { TierBadge } from "./pieces";
+import { displayPatchFromSnapshot } from "@/lib/lol/patch";
 
 // ------------------------------------------------------------
 // Seleção determinística do confronto
@@ -138,7 +139,7 @@ export function MatchupOfDay({
         </span>
         <span className="text-xs text-muted-foreground">{dateLabel}</span>
         <span className="ml-auto text-[11px] text-muted-foreground">
-          Patch {PATCH_VERSION}
+          Patch {displayPatchFromSnapshot(PATCH_VERSION)}
         </span>
       </div>
 

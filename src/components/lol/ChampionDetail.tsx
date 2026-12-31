@@ -29,6 +29,7 @@ import type { Champion } from "@/lib/lol/data";
 import { RUNE_TREES, RUNES, SPELLS, ITEMS } from "@/lib/lol/data";
 import { cn } from "@/lib/utils";
 import { championImageUrl } from "@/lib/lol";
+import { usePatch } from "./PatchProvider";
 import { ITEM_DD, ITEM_PT } from "@/lib/lol/ddragon";
 import { CopyBuildButton } from "./CopyBuildButton";
 import {
@@ -94,6 +95,7 @@ function Section({
 // ------------------------------------------------------------
 export function ChampionDetail({ champion }: { champion: Champion }) {
   const [imgFailed, setImgFailed] = React.useState(false);
+  const { ddragonVersion } = usePatch();
   const primaryTree = RUNE_TREES[champion.runes.primaryTree];
   const secondaryTree = RUNE_TREES[champion.runes.secondaryTree];
   return (
@@ -117,7 +119,7 @@ export function ChampionDetail({ champion }: { champion: Champion }) {
             </div>
           ) : (
             <img
-              src={championImageUrl(champion.image)}
+              src={championImageUrl(champion.image, ddragonVersion)}
               alt={`Retrato de ${champion.name}`}
               width={80}
               height={80}

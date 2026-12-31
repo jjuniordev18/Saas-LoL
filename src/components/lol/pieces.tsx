@@ -51,6 +51,7 @@ import {
   runeIconUrl,
   spellIconUrl,
 } from "@/lib/lol/ddragon";
+import { usePatch } from "./PatchProvider";
 
 // --------------------------------------------------------------
 // Nomes bilíngues (pt_BR oficial do cliente + original em inglês)
@@ -140,6 +141,7 @@ export function ItemIcon({
   className?: string;
 }) {
   const [failed, setFailed] = React.useState(false);
+  const { ddragonVersion } = usePatch();
   const item = ITEMS[id];
   if (!item) return null;
   const dd = ITEM_DD[id];
@@ -186,7 +188,7 @@ export function ItemIcon({
       >
         {dd && !failed ? (
           <img
-            src={itemIconUrl(dd.icon)}
+            src={itemIconUrl(dd.icon, ddragonVersion)}
             alt=""
             width={48}
             height={48}
@@ -331,6 +333,7 @@ export function SpellChip({
   note?: string;
 }) {
   const [failed, setFailed] = React.useState(false);
+  const { ddragonVersion } = usePatch();
   const spell = SPELLS[id];
   if (!spell) return null;
   const ddIcon = SPELL_DD[id];
@@ -360,7 +363,7 @@ export function SpellChip({
         >
           {ddIcon && !failed ? (
             <img
-              src={spellIconUrl(ddIcon)}
+              src={spellIconUrl(ddIcon, ddragonVersion)}
               alt=""
               width={48}
               height={48}
@@ -400,6 +403,7 @@ export function SpellIcon({
   className?: string;
 }) {
   const [failed, setFailed] = React.useState(false);
+  const { ddragonVersion } = usePatch();
   const spell = SPELLS[id];
   if (!spell) return null;
   const ddIcon = SPELL_DD[id];
@@ -431,7 +435,7 @@ export function SpellIcon({
       >
         {ddIcon && !failed ? (
           <img
-            src={spellIconUrl(ddIcon)}
+            src={spellIconUrl(ddIcon, ddragonVersion)}
             alt=""
             width={size}
             height={size}

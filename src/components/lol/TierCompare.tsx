@@ -35,6 +35,7 @@ import { CHAMPIONS } from "@/lib/lol";
 import { cn } from "@/lib/utils";
 import { ChampionAvatar } from "./ChampionCard";
 import { TierBadge } from "./pieces";
+import { displayPatchFromSnapshot } from "@/lib/lol/patch";
 
 interface CompareRow {
   current: TierStatsEntry;
@@ -233,10 +234,10 @@ export function TierCompare({
               <TableHead className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Campeão</TableHead>
               <TableHead className="text-center text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Tier</TableHead>
               <TableHead className="text-right text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
-                WR {PREV_PATCH_VERSION}
+                WR {displayPatchFromSnapshot(PREV_PATCH_VERSION)}
               </TableHead>
               <TableHead className="text-right text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
-                WR {PATCH_VERSION}
+                WR {displayPatchFromSnapshot(PATCH_VERSION)}
               </TableHead>
               <TableHead className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Δ Win rate</TableHead>
               <TableHead className="text-center text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Movimento</TableHead>
@@ -252,7 +253,7 @@ export function TierCompare({
                   onClick={() => champ && onSelectDetail(champ)}
                   tabIndex={0}
                   role="button"
-                  aria-label={`${name}: win rate foi de ${row.prevWinRate}% na patch ${PREV_PATCH_VERSION} para ${row.current.winRate}% na ${PATCH_VERSION}`}
+                  aria-label={`${name}: win rate foi de ${row.prevWinRate}% na patch ${displayPatchFromSnapshot(PREV_PATCH_VERSION)} para ${row.current.winRate}% na ${displayPatchFromSnapshot(PATCH_VERSION)}`}
                   onKeyDown={(e) => {
                     if ((e.key === "Enter" || e.key === " ") && champ) {
                       e.preventDefault();
@@ -299,8 +300,8 @@ export function TierCompare({
       <p className="flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
         <Scale className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold" aria-hidden="true" />
         <span>
-          Comparação entre o snapshot da <strong className="text-gold">patch {PREV_PATCH_VERSION}</strong> e a
-          atual ({PATCH_VERSION}) para os 12 melhores da rota superior. Os valores da patch
+          Comparação entre o snapshot da <strong className="text-gold">patch {displayPatchFromSnapshot(PREV_PATCH_VERSION)}</strong> e a
+          atual ({displayPatchFromSnapshot(PATCH_VERSION)}) para os 12 melhores da rota superior. Os valores da patch
           anterior são o histórico editorial deste guia — coerentes com a coluna
           &ldquo;Variação&rdquo; da tabela atual. Clique em uma linha para abrir a build.
         </span>
