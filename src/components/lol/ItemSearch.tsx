@@ -27,6 +27,7 @@ import { cn } from "@/lib/utils";
 import { InfoTooltip, GlyphIcon } from "./pieces";
 import { ChampionAvatar } from "./ChampionCard";
 import { ITEM_DD, ITEM_PT, itemIconUrl } from "@/lib/lol/ddragon";
+import { usePatch } from "./PatchProvider";
 import type { Champion } from "@/lib/lol/data";
 
 const CATEGORY_META: Record<ItemCategory, { label: string; color: string }> = {
@@ -338,12 +339,13 @@ export function ItemSearch({
 // ------------------------------------------------------------
 function ItemBadge({ id }: { id: string }) {
   const [failed, setFailed] = React.useState(false);
+  const { ddragonVersion } = usePatch();
   const dd = ITEM_DD[id];
   const item = ITEMS[id];
   if (!item) return null;
   return dd && !failed ? (
     <img
-      src={itemIconUrl(dd.icon)}
+      src={itemIconUrl(dd.icon, ddragonVersion)}
       alt=""
       width={48}
       height={48}

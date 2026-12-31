@@ -4,6 +4,8 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { THEME_BOOT_SCRIPT } from "@/lib/lol/theme";
 import { PWARegister } from "@/components/lol/PWARegister";
+import { PatchProvider } from "@/components/lol/PatchProvider";
+import { getCurrentPatch } from "@/lib/lol/patch-server";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -79,7 +81,7 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
@@ -93,7 +95,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${cinzel.variable} antialiased bg-background text-foreground min-h-screen flex flex-col`}
       >
-        {children}
+        <PatchProvider patch={await getCurrentPatch()}>{children}</PatchProvider>
         <PWARegister />
         <Toaster />
       </body>

@@ -118,11 +118,11 @@ export function championsUsingItem(itemId: string): { champion: Champion; where:
 import { DDRAGON_VERSION } from "./ddragon";
 export { DDRAGON_VERSION };
 
-export function championImageUrl(image: string): string {
+export function championImageUrl(image: string, version: string = DDRAGON_VERSION): string {
   // Nomes simples em minúsculas ("darius") viram "Darius";
   // chaves com caixa mista ("DrMundo", "KSante") são usadas como estão.
   const key = /^[a-z]+$/.test(image)
     ? image.charAt(0).toUpperCase() + image.slice(1)
     : image;
-  return `https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VERSION}/img/champion/${key}.png`;
+  return `https://ddragon.leagueoflegends.com/cdn/${version}/img/champion/${key}.png`;
 }

@@ -555,12 +555,12 @@ export const CHAMPION_PT: Record<string, { name: string; title: string }> = {
   }
 };
 
-export function itemIconUrl(iconFile: string): string {
-  return `https://ddragon.leagueoflegends.com/cdn/16.21.1/img/item/${iconFile}`;
+export function itemIconUrl(iconFile: string, version: string = DDRAGON_VERSION): string {
+  return `https://ddragon.leagueoflegends.com/cdn/${version}/img/item/${iconFile}`;
 }
 
-export function spellIconUrl(iconFile: string): string {
-  return `https://ddragon.leagueoflegends.com/cdn/16.21.1/img/spell/${iconFile}`;
+export function spellIconUrl(iconFile: string, version: string = DDRAGON_VERSION): string {
+  return `https://ddragon.leagueoflegends.com/cdn/${version}/img/spell/${iconFile}`;
 }
 
 export function runeIconUrl(iconPath: string): string {
@@ -568,11 +568,14 @@ export function runeIconUrl(iconPath: string): string {
   return `https://ddragon.leagueoflegends.com/cdn/img/${iconPath}`;
 }
 
-export function championSquareUrl(champKey: string): string {
-  return `https://ddragon.leagueoflegends.com/cdn/16.21.1/img/champion/${champKey}.png`;
+export function championSquareUrl(champKey: string, version: string = DDRAGON_VERSION): string {
+  return `https://ddragon.leagueoflegends.com/cdn/${version}/img/champion/${champKey}.png`;
 }
 
 /** Mapa oficial do Summoner's Rift (minimapa carregado do patch atual) */
-export const RIFT_MAP_URL = `https://ddragon.leagueoflegends.com/cdn/16.21.1/img/map/map11.png`;
+export function riftMapUrl(version: string = DDRAGON_VERSION): string {
+  return `https://ddragon.leagueoflegends.com/cdn/${version}/img/map/map11.png`;
+}
+export const RIFT_MAP_URL = riftMapUrl();
 /** Minimapa com o desenho estilo "mapa-múndi" alternativo */
 export const RIFT_MAP_ALT_URL = `https://ddragon.leagueoflegends.com/cdn/16.21.1/img/map/map11_shrouded.png`;

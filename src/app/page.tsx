@@ -33,6 +33,8 @@ import { TierList } from "@/components/lol/TierList";
 import { Tutorial } from "@/components/lol/Tutorial";
 import { MatchupOfDay } from "@/components/lol/MatchupOfDay";
 import { VisitCounter } from "@/components/lol/VisitCounter";
+import { usePatch } from "@/components/lol/PatchProvider";
+import { displayPatchFromSnapshot } from "@/lib/lol/patch";
 import { InstallAppButton } from "@/components/lol/PWARegister";
 
 // ------------------------------------------------------------
@@ -133,6 +135,7 @@ function Header({ favoritesCount }: { favoritesCount: number }) {
 // Rodapé (sempre no fim da página)
 // ------------------------------------------------------------
 function Footer() {
+  const { displayPatch } = usePatch();
   return (
     <footer className="mt-auto border-t border-frame/40 bg-hex-deep pb-[env(safe-area-inset-bottom)]">
       <div className="mx-auto max-w-6xl px-4 py-8">
@@ -183,7 +186,7 @@ function Footer() {
           </nav>
         </div>
         <p className="mt-6 text-center text-xs leading-relaxed text-muted-foreground">
-          Patch {PATCH_VERSION} · Win rate, ban e pick rate: estatísticas públicas
+          Patch {displayPatch} · Tier list: snapshot do patch {displayPatchFromSnapshot(PATCH_VERSION)} · Win rate, ban e pick rate: estatísticas públicas
           (u.gg · op.gg · LoLalytics · League of Graphs) · Conteúdo educativo
           feito por fãs.{" "}
           Topo do Rift não é afiliado à Riot Games. League of Legends e todos os
@@ -288,6 +291,7 @@ export default function Home() {
   const [selected, setSelected] = React.useState<Champion | null>(null);
   const [dialogOpen, setDialogOpen] = React.useState(false);
   const { favorites, isFavorite } = useFavorites();
+  const { displayPatch } = usePatch();
 
   // Atalho de teclado: "/" foca a busca de campeões
   React.useEffect(() => {
@@ -388,7 +392,7 @@ export default function Home() {
           <div className="relative mx-auto max-w-6xl px-4 py-14 text-center sm:py-20">
             <p className="animate-float mb-3 inline-flex items-center gap-2 rounded-full border border-frame/50 bg-card px-3.5 py-1.5 text-xs font-semibold text-gold">
               <Flame className="h-3.5 w-3.5" aria-hidden="true" />
-              Patch {PATCH_VERSION} · Temporada 2026
+              Patch {displayPatch} · Temporada {2000 + Number(displayPatch.split(".")[0])}
             </p>
             <h1 className="hero-shimmer font-display text-4xl font-black leading-tight sm:text-5xl md:text-6xl">
               Domine a rota superior

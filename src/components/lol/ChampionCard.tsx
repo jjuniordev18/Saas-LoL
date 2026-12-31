@@ -11,6 +11,7 @@ import { getTierStats } from "@/lib/lol/data";
 import { cn } from "@/lib/utils";
 import { ClassBadge, DifficultyBadge, TierBadge, InfoTooltip } from "./pieces";
 import { FavoriteButton } from "./FavoriteButton";
+import { usePatch } from "./PatchProvider";
 
 export function ChampionAvatar({
   champion,
@@ -22,6 +23,7 @@ export function ChampionAvatar({
   size?: number;
 }) {
   const [failed, setFailed] = React.useState(false);
+  const { ddragonVersion } = usePatch();
   const initials = champion.name.slice(0, 2).toUpperCase();
 
   return (
@@ -43,7 +45,7 @@ export function ChampionAvatar({
         </div>
       ) : (
         <img
-          src={championImageUrl(champion.image)}
+          src={championImageUrl(champion.image, ddragonVersion)}
           alt={`Retrato de ${champion.name}`}
           width={size}
           height={size}

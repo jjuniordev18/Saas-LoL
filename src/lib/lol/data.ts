@@ -787,6 +787,9 @@ export const TIER_META: Record<Tier, { label: string; color: string; desc: strin
   B: { label: "B", color: "#8C9BA8", desc: "Situacional; exige mais do jogador." },
 };
 
+// Snapshot curado da tier list/builds (numeração Data Dragon).
+// O patch vigente exibido no site vem do Data Dragon em tempo de
+// execução (src/lib/lol/patch-server.ts) e se atualiza sozinho.
 export const PATCH_VERSION = "16.21";
 export const SEASON_LABEL = "Temporada 2026";
 
