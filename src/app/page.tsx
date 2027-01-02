@@ -26,8 +26,6 @@ import { ChampionCard } from "@/components/lol/ChampionCard";
 import { ChampionDialog } from "@/components/lol/ChampionDialog";
 import { Comparator } from "@/components/lol/Comparator";
 import { ItemSearch } from "@/components/lol/ItemSearch";
-import { RiftMap } from "@/components/lol/RiftMap";
-import { TopAcademy } from "@/components/lol/TopAcademy";
 import { ThemeSwitcher } from "@/components/lol/ThemeSwitcher";
 import { TierList } from "@/components/lol/TierList";
 import { Tutorial } from "@/components/lol/Tutorial";
@@ -65,14 +63,14 @@ function Header({ favoritesCount }: { favoritesCount: number }) {
             Tier list
           </a>
           <a
-            href="#mapa"
+            href="/mapa"
             className="hidden whitespace-nowrap rounded-md px-2 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-gold-bright focus-visible:outline-2 focus-visible:outline-gold md:flex md:items-center md:gap-1.5 sm:px-3 sm:text-sm"
           >
             <Map className="h-4 w-4 text-gold" aria-hidden="true" />
             Mapa
           </a>
           <a
-            href="#academia"
+            href="/academia"
             className="hidden whitespace-nowrap rounded-md px-2 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-gold-bright focus-visible:outline-2 focus-visible:outline-gold md:flex md:items-center md:gap-1.5 sm:px-3 sm:text-sm"
           >
             <GraduationCap className="h-4 w-4 text-gold" aria-hidden="true" />
@@ -159,10 +157,10 @@ function Footer() {
             <a href="#tierlist" className="transition-colors hover:text-gold-bright">
               Tier list
             </a>
-            <a href="#mapa" className="transition-colors hover:text-gold-bright">
+            <a href="/mapa" className="transition-colors hover:text-gold-bright">
               Mapa
             </a>
-            <a href="#academia" className="transition-colors hover:text-gold-bright">
+            <a href="/academia" className="transition-colors hover:text-gold-bright">
               Academia do Topo
             </a>
             <a href="#campeoes" className="transition-colors hover:text-gold-bright">
@@ -502,40 +500,20 @@ export default function Home() {
           <TierList onSelectDetail={handleSelect} />
         </section>
 
-        {/* ---------- Mapa do Summoner's Rift ---------- */}
-        <section id="mapa" data-reveal className="mx-auto max-w-6xl scroll-mt-24 px-4 py-12">
-          <div className="mb-8 flex items-center gap-3">
+        {/* ---------- Mapa + Academia (paginas proprias) ---------- */}
+        <section data-reveal className="mx-auto grid max-w-6xl gap-4 px-4 py-12 sm:grid-cols-2">
+          <a href="/mapa" className="group rounded-lg border border-border bg-card p-6 transition-colors hover:border-gold/60">
             <Map className="h-6 w-6 text-gold" aria-hidden="true" />
-            <div>
-              <h2 className="section-underline font-display text-2xl font-bold text-gold-bright">
-                O Summoner's Rift
-              </h2>
-              <p className="mt-2 text-sm text-muted-foreground">
-                O mapa oficial 5v5 com as 3 rotas desenhadas, os 12 acampamentos
-                da selva, objetivos épicos e wards — passe o mouse pelos pontos
-                para entender onde a rota superior se encaixa no jogo
-              </p>
-            </div>
-          </div>
-          <RiftMap />
-        </section>
-
-        {/* ---------- Academia do Topo (macro) ---------- */}
-        <section id="academia" data-reveal className="mx-auto max-w-6xl scroll-mt-24 px-4 py-12">
-          <div className="mb-6 flex items-center gap-3">
+            <h2 className="mt-3 font-display text-xl font-bold text-gold-bright">O Summoner&apos;s Rift</h2>
+            <p className="mt-2 text-sm text-muted-foreground">Mapa interativo com rotas, selva, objetivos e wards, com foco no topo.</p>
+            <span className="mt-3 inline-block text-sm font-medium text-gold group-hover:underline">Abrir o mapa →</span>
+          </a>
+          <a href="/academia" className="group rounded-lg border border-border bg-card p-6 transition-colors hover:border-gold/60">
             <GraduationCap className="h-6 w-6 text-gold" aria-hidden="true" />
-            <div>
-              <h2 className="section-underline font-display text-2xl font-bold text-gold-bright">
-                Academia do Topo — Macro 101
-              </h2>
-              <p className="mt-2 text-sm text-muted-foreground">
-                O que separa iniciantes de veteranos: controle de onda, timers de
-                objetivo, metas de farm e o uso correto do Teleporte — o
-                conteúdo que nenhuma build avisa
-              </p>
-            </div>
-          </div>
-          <TopAcademy />
+            <h2 className="mt-3 font-display text-xl font-bold text-gold-bright">Academia do Topo — Macro 101</h2>
+            <p className="mt-2 text-sm text-muted-foreground">Controle de onda, timers, metas de farm e Teleporte: o conteúdo que nenhuma build avisa.</p>
+            <span className="mt-3 inline-block text-sm font-medium text-gold group-hover:underline">Entrar na Academia →</span>
+          </a>
         </section>
 
         {/* ---------- Populares ---------- */}
