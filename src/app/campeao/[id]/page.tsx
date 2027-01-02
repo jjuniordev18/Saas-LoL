@@ -13,13 +13,14 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const { id } = await params;
   const champion = getChampionById(id);
   if (!champion) return {};
+  const splashKey = /^[a-z]+$/.test(champion.image) ? champion.image.charAt(0).toUpperCase() + champion.image.slice(1) : champion.image;
   const title = `${champion.name} Top — Build, Runas e Matchups`;
   const description = `Build de ${champion.name} na rota superior: itens, runas, feitiços, ordem de habilidades e matchups. ${champion.summary}`;
   return {
     title,
     description,
     alternates: { canonical: `/campeao/${champion.id}` },
-    openGraph: { title, description, type: "article" },
+    openGraph: { title, description, type: "article", images: [{ url: `https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${splashKey}_0.jpg`, width: 1215, height: 717, alt: champion.name }] },
   };
 }
 
