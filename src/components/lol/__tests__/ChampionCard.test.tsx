@@ -103,16 +103,15 @@ describe("ChampionCard", () => {
     expect(screen.getByText("Fácil")).toBeInTheDocument();
   });
 
-  it("chama onSelect ao clicar", () => {
+  it("linka para a pagina do campeao", () => {
     render(<ChampionCard champion={mockChampion} onSelect={mockOnSelect} />);
-    const button = screen.getByRole("button", { name: /ver build de darius/i });
-    fireEvent.click(button);
-    expect(mockOnSelect).toHaveBeenCalledWith(mockChampion);
+    const link = screen.getByRole("link", { name: /ver build de darius/i });
+    expect(link).toHaveAttribute("href", "/campeao/darius");
   });
 
   it("tem aria-label acessível", () => {
     render(<ChampionCard champion={mockChampion} onSelect={mockOnSelect} />);
-    const button = screen.getByRole("button", { name: /ver build de darius/i });
+    const button = screen.getByRole("link", { name: /ver build de darius/i });
     expect(button).toHaveAttribute("aria-label", "Ver build de Darius");
   });
 });

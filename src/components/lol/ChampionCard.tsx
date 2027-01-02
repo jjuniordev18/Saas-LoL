@@ -4,6 +4,7 @@
 // Topo do Rift — Card de campeão
 // ============================================================
 import * as React from "react";
+import Link from "next/link";
 import { TrendingUp } from "lucide-react";
 import { championImageUrl } from "@/lib/lol";
 import type { Champion } from "@/lib/lol/data";
@@ -60,10 +61,9 @@ export function ChampionAvatar({
 
 export function ChampionCard({
   champion,
-  onSelect,
 }: {
   champion: Champion;
-  onSelect: (champion: Champion) => void;
+  onSelect?: (champion: Champion) => void;
 }) {
   const tierStats = getTierStats(champion.id);
 
@@ -80,9 +80,8 @@ export function ChampionCard({
         />
       </div>
 
-      <button
-        type="button"
-        onClick={() => onSelect(champion)}
+      <Link
+        href={`/campeao/${champion.id}`}
         aria-label={`Ver build de ${champion.name}`}
         className="card-hover-lift card-shine group flex h-full w-full flex-col items-center gap-3 rounded-lg border border-border bg-card p-4 text-center focus-visible:outline-2 focus-visible:outline-gold"
       >
@@ -131,7 +130,7 @@ export function ChampionCard({
             </span>
           </InfoTooltip>
         )}
-      </button>
+      </Link>
     </div>
   );
 }
