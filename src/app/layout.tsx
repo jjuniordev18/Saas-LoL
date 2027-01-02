@@ -24,7 +24,7 @@ const cinzel = Cinzel({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://topodorift.app"),
+  metadataBase: new URL("https://rift.juniorgomesdev.com.br"),
   title: {
     default: "Topo do Rift — Builds de Top Lane | League of Legends",
     template: "%s | Topo do Rift",
