@@ -139,7 +139,7 @@ export function MatchupOfDay({
         </span>
         <span className="text-xs text-muted-foreground">{dateLabel}</span>
         <span className="ml-auto text-[11px] text-muted-foreground">
-          Patch {displayPatchFromSnapshot(PATCH_VERSION)}
+          Snapshot {displayPatchFromSnapshot(PATCH_VERSION)}
         </span>
       </div>
 
