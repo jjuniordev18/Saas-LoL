@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { THEME_BOOT_SCRIPT } from "@/lib/lol/theme";
 import { PWARegister } from "@/components/lol/PWARegister";
 import { PatchProvider } from "@/components/lol/PatchProvider";
+import { AnalyticsConsent } from "@/components/lol/AnalyticsConsent";
 import { getCurrentPatch } from "@/lib/lol/patch-server";
 
 const geistSans = Geist({
@@ -97,6 +98,7 @@ export default async function RootLayout({
       >
         <PatchProvider patch={await getCurrentPatch()}>{children}</PatchProvider>
         <PWARegister />
+        <AnalyticsConsent />
         <Toaster />
       </body>
     </html>
