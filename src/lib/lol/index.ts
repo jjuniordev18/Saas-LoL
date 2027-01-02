@@ -9,6 +9,7 @@ import { CHAMPIONS_D } from "./champions-d";
 import { CHAMPIONS_E } from "./champions-e";
 import { CHAMPIONS_F } from "./champions-f";
 import { CHAMPIONS_G } from "./champions-g";
+import { CHAMPIONS_H } from "./champions-h";
 
 export const CHAMPIONS: Champion[] = [
   ...CHAMPIONS_A,
@@ -18,6 +19,7 @@ export const CHAMPIONS: Champion[] = [
   ...CHAMPIONS_E,
   ...CHAMPIONS_F,
   ...CHAMPIONS_G,
+  ...CHAMPIONS_H,
 ];
 
 export function getChampionById(id: string): Champion | undefined {
