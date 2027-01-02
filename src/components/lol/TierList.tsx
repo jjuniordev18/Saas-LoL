@@ -139,7 +139,7 @@ export function TierList({
               className="gap-1.5 data-[state=active]:text-gold-bright"
             >
               <BarChart3 className="h-4 w-4" aria-hidden="true" />
-              Patch {patch}
+              Snapshot {displayPatchFromSnapshot(patch)}
             </TabsTrigger>
             <TabsTrigger
               value="comparar"
@@ -161,7 +161,7 @@ export function TierList({
           <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" />
           Win rates públicos · {STATS_SOURCE.elo} · {STATS_SOURCE.region}
         </span>
-        <span>· Patch {patch}</span>
+        <span>· Snapshot {displayPatchFromSnapshot(patch)}</span>
         <span className="hidden sm:inline">· {STATS_SOURCE.updatedLabel}</span>
         <span className="ml-auto flex flex-wrap items-center gap-1.5">
           <span className="hidden md:inline">Compare em:</span>

@@ -59,48 +59,48 @@ function Header({ favoritesCount }: { favoritesCount: number }) {
         <nav aria-label="Navegação principal" className="flex items-center gap-0.5 sm:gap-2">
           <a
             href="#tierlist"
-            className="hidden rounded-md px-2 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-gold-bright focus-visible:outline-2 focus-visible:outline-gold sm:flex sm:items-center sm:gap-1.5 sm:px-3 sm:text-sm"
+            className="hidden whitespace-nowrap rounded-md px-2 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-gold-bright focus-visible:outline-2 focus-visible:outline-gold sm:flex sm:items-center sm:gap-1.5 sm:px-3 sm:text-sm"
           >
             <BarChart3 className="h-4 w-4 text-gold" aria-hidden="true" />
             Tier list
           </a>
           <a
             href="#mapa"
-            className="hidden rounded-md px-2 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-gold-bright focus-visible:outline-2 focus-visible:outline-gold md:flex md:items-center md:gap-1.5 sm:px-3 sm:text-sm"
+            className="hidden whitespace-nowrap rounded-md px-2 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-gold-bright focus-visible:outline-2 focus-visible:outline-gold md:flex md:items-center md:gap-1.5 sm:px-3 sm:text-sm"
           >
             <Map className="h-4 w-4 text-gold" aria-hidden="true" />
             Mapa
           </a>
           <a
             href="#academia"
-            className="hidden rounded-md px-2 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-gold-bright focus-visible:outline-2 focus-visible:outline-gold md:flex md:items-center md:gap-1.5 sm:px-3 sm:text-sm"
+            className="hidden whitespace-nowrap rounded-md px-2 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-gold-bright focus-visible:outline-2 focus-visible:outline-gold md:flex md:items-center md:gap-1.5 sm:px-3 sm:text-sm"
           >
             <GraduationCap className="h-4 w-4 text-gold" aria-hidden="true" />
             Academia
           </a>
           <a
             href="#comparador"
-            className="hidden rounded-md px-2 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-gold-bright focus-visible:outline-2 focus-visible:outline-gold sm:flex sm:items-center sm:gap-1.5 sm:px-3 sm:text-sm"
+            className="hidden whitespace-nowrap rounded-md px-2 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-gold-bright focus-visible:outline-2 focus-visible:outline-gold sm:flex sm:items-center sm:gap-1.5 sm:px-3 sm:text-sm"
           >
             <GitCompareArrows className="h-4 w-4 text-gold" aria-hidden="true" />
             Comparador
           </a>
           <a
             href="#itens"
-            className="hidden rounded-md px-2 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-gold-bright focus-visible:outline-2 focus-visible:outline-gold md:flex md:items-center md:gap-1.5 sm:px-3 sm:text-sm"
+            className="hidden whitespace-nowrap rounded-md px-2 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-gold-bright focus-visible:outline-2 focus-visible:outline-gold md:flex md:items-center md:gap-1.5 sm:px-3 sm:text-sm"
           >
             <Package className="h-4 w-4 text-gold" aria-hidden="true" />
             Itens
           </a>
           <a
             href="#campeoes"
-            className="rounded-md px-2 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-gold-bright focus-visible:outline-2 focus-visible:outline-gold sm:px-3 sm:text-sm"
+            className="whitespace-nowrap rounded-md px-2 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-gold-bright focus-visible:outline-2 focus-visible:outline-gold sm:px-3 sm:text-sm"
           >
             Campeões
           </a>
           <a
             href="#tutorial"
-            className="hidden rounded-md px-2 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-gold-bright focus-visible:outline-2 focus-visible:outline-gold md:flex md:items-center md:gap-1.5 sm:px-3 sm:text-sm"
+            className="hidden whitespace-nowrap rounded-md px-2 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-gold-bright focus-visible:outline-2 focus-visible:outline-gold md:flex md:items-center md:gap-1.5 sm:px-3 sm:text-sm"
           >
             <BookOpen className="h-4 w-4 text-gold" aria-hidden="true" />
             Tutorial
@@ -469,7 +469,7 @@ export default function Home() {
         </section>
 
         {/* ---------- Matchup do dia ---------- */}
-        <section id="matchup-do-dia" data-reveal className="mx-auto max-w-6xl scroll-mt-20 px-4 pt-12">
+        <section id="matchup-do-dia" data-reveal className="mx-auto max-w-6xl scroll-mt-24 px-4 pt-12">
           <div className="mb-6 flex items-center gap-3">
             <CalendarDays className="h-6 w-6 text-gold" aria-hidden="true" />
             <div>
@@ -486,7 +486,7 @@ export default function Home() {
         </section>
 
         {/* ---------- Tier list da patch (estatísticas públicas) ---------- */}
-        <section id="tierlist" data-reveal className="mx-auto max-w-6xl scroll-mt-20 px-4 py-12">
+        <section id="tierlist" data-reveal className="mx-auto max-w-6xl scroll-mt-24 px-4 py-12">
           <div className="mb-8 flex items-center gap-3">
             <BarChart3 className="h-6 w-6 text-gold" aria-hidden="true" />
             <div>
@@ -503,7 +503,7 @@ export default function Home() {
         </section>
 
         {/* ---------- Mapa do Summoner's Rift ---------- */}
-        <section id="mapa" data-reveal className="mx-auto max-w-6xl scroll-mt-20 px-4 py-12">
+        <section id="mapa" data-reveal className="mx-auto max-w-6xl scroll-mt-24 px-4 py-12">
           <div className="mb-8 flex items-center gap-3">
             <Map className="h-6 w-6 text-gold" aria-hidden="true" />
             <div>
@@ -521,7 +521,7 @@ export default function Home() {
         </section>
 
         {/* ---------- Academia do Topo (macro) ---------- */}
-        <section id="academia" data-reveal className="mx-auto max-w-6xl scroll-mt-20 px-4 py-12">
+        <section id="academia" data-reveal className="mx-auto max-w-6xl scroll-mt-24 px-4 py-12">
           <div className="mb-6 flex items-center gap-3">
             <GraduationCap className="h-6 w-6 text-gold" aria-hidden="true" />
             <div>
@@ -539,7 +539,7 @@ export default function Home() {
         </section>
 
         {/* ---------- Populares ---------- */}
-        <section id="populares" data-reveal className="mx-auto max-w-6xl scroll-mt-20 px-4 py-12">
+        <section id="populares" data-reveal className="mx-auto max-w-6xl scroll-mt-24 px-4 py-12">
           <div className="mb-6 flex items-center gap-3">
             <Crown className="h-6 w-6 text-gold" aria-hidden="true" />
             <div>
@@ -566,7 +566,7 @@ export default function Home() {
         </section>
 
         {/* ---------- Favoritos ---------- */}
-        <section id="favoritos" data-reveal className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-12">
+        <section id="favoritos" data-reveal className="mx-auto max-w-6xl scroll-mt-24 px-4 pb-12">
           <div className="mb-6 flex items-center gap-3">
             <Heart className="h-6 w-6 text-rose-400" aria-hidden="true" />
             <div>
@@ -601,7 +601,7 @@ export default function Home() {
         </section>
 
         {/* ---------- Comparador ---------- */}
-        <section id="comparador" data-reveal className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-12">
+        <section id="comparador" data-reveal className="mx-auto max-w-6xl scroll-mt-24 px-4 pb-12">
           <div className="mb-6 flex items-center gap-3">
             <GitCompareArrows className="h-6 w-6 text-gold" aria-hidden="true" />
             <div>
@@ -620,7 +620,7 @@ export default function Home() {
         </section>
 
         {/* ---------- Busca de itens ---------- */}
-        <section id="itens" data-reveal className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-12">
+        <section id="itens" data-reveal className="mx-auto max-w-6xl scroll-mt-24 px-4 pb-12">
           <div className="mb-6 flex items-center gap-3">
             <Package className="h-6 w-6 text-gold" aria-hidden="true" />
             <div>
@@ -641,7 +641,7 @@ export default function Home() {
         <section
           id="campeoes"
           data-reveal
-          className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-16"
+          className="mx-auto max-w-6xl scroll-mt-24 px-4 pb-16"
         >
           <div className="mb-6 flex items-center gap-3">
             <ListFilter className="h-6 w-6 text-gold" aria-hidden="true" />
@@ -762,7 +762,7 @@ export default function Home() {
         </section>
 
         {/* ---------- Tutorial ---------- */}
-        <section id="tutorial" data-reveal className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-16">
+        <section id="tutorial" data-reveal className="mx-auto max-w-6xl scroll-mt-24 px-4 pb-16">
           <div className="mb-8 flex items-center gap-3">
             <BookOpen className="h-6 w-6 text-gold" aria-hidden="true" />
             <div>
