@@ -790,7 +790,7 @@ export const TIER_META: Record<Tier, { label: string; color: string; desc: strin
 // Snapshot curado da tier list/builds (numeração Data Dragon).
 // O patch vigente exibido no site vem do Data Dragon em tempo de
 // execução (src/lib/lol/patch-server.ts) e se atualiza sozinho.
-export const PATCH_VERSION = "16.21";
+export const PATCH_VERSION = "16.24";
 export const SEASON_LABEL = "Temporada 2026";
 
 // ------------------------------------------------------------
@@ -817,8 +817,9 @@ export interface TierStatsEntry {
 export const STATS_SOURCE = {
   elo: "Esmeralda+",
   region: "Mundo",
-  updatedLabel: "consolidado na patch atual",
+  updatedLabel: "snapshot curado em 02/01/2027",
   partners: [
+    { name: "LOLValue", url: "https://lolvalue.com/lol-tier-list/top" },
     { name: "u.gg", url: "https://u.gg/lol/tier-list?role=top" },
     { name: "op.gg", url: "https://www.op.gg/champions" },
     { name: "LoLalytics", url: "https://lolalytics.com/lol/tierlist/?lane=top" },
@@ -831,18 +832,18 @@ export const STATS_SOURCE = {
 } as const;
 
 export const TIER_STATS_LIST: TierStatsEntry[] = [
-  { rank: 1, championId: "quinn", name: "Quinn", tier: "S", winRate: 52.2, wrChange: 0.3, banRate: 0.4, pickRate: 0.4, matches: 12960 },
-  { rank: 2, championId: "poppy", name: "Poppy", tier: "S", winRate: 52.0, wrChange: 1.5, banRate: 1.8, pickRate: 0.5, matches: 13939 },
-  { rank: 3, championId: "warwick", name: "Warwick", tier: "S", winRate: 52.0, wrChange: 0.9, banRate: 0.9, pickRate: 0.7, matches: 21614 },
-  { rank: 4, championId: "shen", name: "Shen", tier: "S", winRate: 51.6, wrChange: 0.4, banRate: 0.4, pickRate: 2.0, matches: 58513 },
-  { rank: 5, championId: "malphite", name: "Malphite", tier: "S", winRate: 51.4, wrChange: -0.4, banRate: 10.4, pickRate: 3.8, matches: 110382 },
-  { rank: 6, championId: "zac", name: "Zac", tier: "A", winRate: 51.7, wrChange: 0.0, banRate: 0.6, pickRate: 0.3, matches: 7924 },
-  { rank: 7, championId: "singed", name: "Singed", tier: "A", winRate: 51.6, wrChange: 0.0, banRate: 0.4, pickRate: 1.2, matches: 34117 },
-  { rank: 8, championId: "anivia", name: "Anivia", tier: "A", winRate: 51.5, wrChange: -0.2, banRate: 1.2, pickRate: 0.4, matches: 11474 },
-  { rank: 9, championId: "kayle", name: "Kayle", tier: "A", winRate: 51.4, wrChange: 0.2, banRate: 0.7, pickRate: 1.1, matches: 33626 },
-  { rank: 10, championId: "ornn", name: "Ornn", tier: "A", winRate: 51.3, wrChange: -0.5, banRate: 0.3, pickRate: 2.1, matches: 61243 },
-  { rank: 11, championId: "kled", name: "Kled", tier: "A", winRate: 51.3, wrChange: 0.2, banRate: 0.5, pickRate: 0.9, matches: 26398 },
-  { rank: 12, championId: "sion", name: "Sion", tier: "A", winRate: 51.0, wrChange: 1.3, banRate: 0.4, pickRate: 2.0, matches: 58353 },
+  { rank: 1, championId: "malphite", name: "Malphite", tier: "S", winRate: 51.4, wrChange: 0.0, banRate: 17.9, pickRate: 7.2, matches: 30189 },
+  { rank: 2, championId: "quinn", name: "Quinn", tier: "S", winRate: 53.4, wrChange: 1.2, banRate: 1.0, pickRate: 1.0, matches: 4119 },
+  { rank: 3, championId: "anivia", name: "Anivia", tier: "S", winRate: 53.1, wrChange: 1.6, banRate: 2.7, pickRate: 0.8, matches: 3442 },
+  { rank: 4, championId: "fiora", name: "Fiora", tier: "S", winRate: 51.4, wrChange: 0.0, banRate: 7.6, pickRate: 5.0, matches: 20925 },
+  { rank: 5, championId: "gangplank", name: "Gangplank", tier: "S", winRate: 51.3, wrChange: 0.0, banRate: 7.9, pickRate: 5.2, matches: 21893 },
+  { rank: 6, championId: "singed", name: "Singed", tier: "S", winRate: 51.9, wrChange: 0.3, banRate: 0.8, pickRate: 2.2, matches: 9291 },
+  { rank: 7, championId: "olaf", name: "Olaf", tier: "S", winRate: 51.5, wrChange: 0.0, banRate: 3.9, pickRate: 3.0, matches: 12654 },
+  { rank: 8, championId: "camille", name: "Camille", tier: "S", winRate: 51.3, wrChange: 0.0, banRate: 2.1, pickRate: 5.0, matches: 20978 },
+  { rank: 9, championId: "warwick", name: "Warwick", tier: "A", winRate: 52.0, wrChange: 0.0, banRate: 1.6, pickRate: 1.4, matches: 5732 },
+  { rank: 10, championId: "kled", name: "Kled", tier: "A", winRate: 51.8, wrChange: 0.5, banRate: 0.9, pickRate: 1.7, matches: 7255 },
+  { rank: 11, championId: "darius", name: "Darius", tier: "A", winRate: 50.3, wrChange: 0.0, banRate: 13.9, pickRate: 6.9, matches: 28805 },
+  { rank: 12, championId: "kayle", name: "Kayle", tier: "A", winRate: 51.4, wrChange: 0.0, banRate: 1.9, pickRate: 2.7, matches: 11117 },
 ];
 
 /** Entrada de estatísticas da tier list para um campeão (por id interno), se houver */
@@ -851,11 +852,12 @@ export function getTierStats(championId: string): TierStatsEntry | undefined {
 }
 
 // ------------------------------------------------------------
-// Snapshot da patch anterior (16.20) — alimenta o modo
-// "Comparar patches" da tier list. Os valores são coerentes com
-// a coluna "Variação" da patch atual: WR atual − wrChange ≈ WR anterior.
+// Snapshot da patch anterior (16.21) — alimenta o modo
+// "Comparar patches" da tier list: snapshot curado do patch 26.21.
+// Snapshot atual (26.24) curado em 02/01/2027 a partir de dados públicos
+// Emerald+ (LOLValue, 417 mil partidas), com atribuição no rodapé.
 // ------------------------------------------------------------
-export const PREV_PATCH_VERSION = "16.20";
+export const PREV_PATCH_VERSION = "16.21";
 
 export interface PrevTierStatsEntry {
   championId: string; // id interno do campeão neste site
@@ -866,18 +868,18 @@ export interface PrevTierStatsEntry {
 }
 
 export const PREV_TIER_STATS_LIST: PrevTierStatsEntry[] = [
-  { championId: "quinn", name: "Quinn", rank: 1, tier: "S", winRate: 51.9 },
-  { championId: "malphite", name: "Malphite", rank: 2, tier: "S", winRate: 51.8 },
-  { championId: "ornn", name: "Ornn", rank: 3, tier: "A", winRate: 51.8 },
-  { championId: "zac", name: "Zac", rank: 4, tier: "S", winRate: 51.7 },
-  { championId: "anivia", name: "Anivia", rank: 5, tier: "S", winRate: 51.7 },
-  { championId: "singed", name: "Singed", rank: 6, tier: "S", winRate: 51.6 },
-  { championId: "shen", name: "Shen", rank: 7, tier: "S", winRate: 51.2 },
-  { championId: "kayle", name: "Kayle", rank: 8, tier: "A", winRate: 51.2 },
-  { championId: "warwick", name: "Warwick", rank: 9, tier: "A", winRate: 51.1 },
-  { championId: "kled", name: "Kled", rank: 10, tier: "A", winRate: 51.1 },
-  { championId: "poppy", name: "Poppy", rank: 11, tier: "A", winRate: 50.5 },
-  { championId: "sion", name: "Sion", rank: 12, tier: "B", winRate: 49.7 },
+  { championId: "quinn", name: "Quinn", rank: 1, tier: "S", winRate: 52.2 },
+  { championId: "poppy", name: "Poppy", rank: 2, tier: "S", winRate: 52.0 },
+  { championId: "warwick", name: "Warwick", rank: 3, tier: "S", winRate: 52.0 },
+  { championId: "shen", name: "Shen", rank: 4, tier: "S", winRate: 51.6 },
+  { championId: "malphite", name: "Malphite", rank: 5, tier: "S", winRate: 51.4 },
+  { championId: "zac", name: "Zac", rank: 6, tier: "A", winRate: 51.7 },
+  { championId: "singed", name: "Singed", rank: 7, tier: "A", winRate: 51.6 },
+  { championId: "anivia", name: "Anivia", rank: 8, tier: "A", winRate: 51.5 },
+  { championId: "kayle", name: "Kayle", rank: 9, tier: "A", winRate: 51.4 },
+  { championId: "ornn", name: "Ornn", rank: 10, tier: "A", winRate: 51.3 },
+  { championId: "kled", name: "Kled", rank: 11, tier: "A", winRate: 51.3 },
+  { championId: "sion", name: "Sion", rank: 12, tier: "A", winRate: 51.0 },
 ];
 
 export function getPrevTierStats(championId: string): PrevTierStatsEntry | undefined {

@@ -39,8 +39,8 @@ describe("getTierStats", () => {
     expect(stats).toBeDefined();
     expect(stats?.name).toBe("Quinn");
     expect(stats?.tier).toBe("S");
-    expect(stats?.winRate).toBe(52.2);
-    expect(stats?.rank).toBe(1);
+    expect(stats?.winRate).toBe(53.4);
+    expect(stats?.rank).toBe(2);
   });
 
   it("consegue encontrar campeão por ID", () => {
@@ -55,7 +55,7 @@ describe("getPrevTierStats", () => {
     const stats = getPrevTierStats("malphite");
     expect(stats).toBeDefined();
     expect(stats?.name).toBe("Malphite");
-    expect(stats?.winRate).toBe(51.8);
+    expect(stats?.winRate).toBe(51.4);
   });
 
   it("retorna undefined para campeão inexistente", () => {
